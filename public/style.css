@@ -1,0 +1,41 @@
+body {
+  max-width: 70rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+fieldset p {
+  width: 100%;
+  margin: 0;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+table,
+td input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+th {
+  text-align: left;
+}
+
+[aria-invalid="true"] {
+  outline: 2px solid #b00020;
+}
+
+#errors {
+  color: #b00020;
+}

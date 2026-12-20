@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Statement generator</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <h1>Statement generator</h1>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Account</legend>
+        <label>Prefix <input name="holder.prefix" /></label>
+        <label>First name <input name="holder.firstName" /></label>
+        <label>Last name <input name="holder.lastName" /></label>
+        <label>Address line 1 <input name="address.0" /></label>
+        <label>Address line 2 <input name="address.1" /></label>
+        <label>IBAN <input name="iban" /></label>
+        <label>BIC <input name="bic" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Statement</legend>
+        <label>Period from <input name="period.from" type="date" /></label>
+        <label>Period to <input name="period.to" type="date" /></label>
+        <label>Month heading <input name="heading" placeholder="From the period" /></label>
+        <label>Statement no. <input name="statementNo" /></label>
+        <label>Opening balance <input name="openingBalance" type="number" step="0.01" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Transactions</legend>
+        <p>Money in is positive, money out is negative. Totals and balances are calculated.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Date (dd-mm)</th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Amount (EUR)</th>
+              <th>Description</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <button type="button" id="add">Add transaction</button>
+      </fieldset>
+      <ul id="errors" role="alert"></ul>
+      <button type="submit" id="generate">Generate</button>
+    </form>
+
+    <template id="row">
+      <tr>
+        <td><input data-field="date" aria-label="Date" /></td>
+        <td><input data-field="name" aria-label="Name" /></td>
+        <td>
+          <select data-field="type" aria-label="Type">
+            <option>Debit card payment</option>
+            <option>iDEAL payment</option>
+            <option>SEPA credit transfer</option>
+            <option>SEPA direct debit</option>
+            <option>Online Banking</option>
+          </select>
+        </td>
+        <td><input data-field="amount" aria-label="Amount" type="number" step="0.01" /></td>
+        <td><input data-field="description" aria-label="Description" /></td>
+        <td><button type="button" data-remove>Remove</button></td>
+      </tr>
+    </template>
+  </body>
+</html>
