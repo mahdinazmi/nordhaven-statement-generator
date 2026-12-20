@@ -1,0 +1,6 @@
+dist/
+coverage/
+out/
+assets/
+docs/TASK.md
+package-lock.json

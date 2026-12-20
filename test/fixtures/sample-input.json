@@ -1,0 +1,44 @@
+{
+  "_comment": "Example input for the Nordhaven Bank statement generator. This shows ONE reasonable shape for the editable fields; you may adjust the exact JSON structure, but your HTML form should let a user edit at least the fields shown here. Amounts are in euros. 'type' drives the sign convention in the source (credit transfers are money in; direct debits, card and iDEAL payments are money out).",
+
+  "holder": { "prefix": "Dhr", "firstName": "J", "lastName": "van Dalen" },
+  "address": ["Lindegracht 142-C", "1016 PX  Amsterdam"],
+  "period": { "from": "2026-09-01", "to": "2026-09-30" },
+  "iban": "NL42NRDH0521473896",
+  "bic": "NRDHNL2A",
+  "statementNo": "2026 / 09",
+  "openingBalance": 2500.0,
+
+  "transactions": [
+    {
+      "date": "01-09",
+      "name": "Stadspensioen NL",
+      "type": "SEPA credit transfer",
+      "amount": 3186.44,
+      "description": "Salaris september 2026",
+      "reference": "Loonbetaling 2026-09"
+    },
+    {
+      "date": "02-09",
+      "name": "Albert Heijn 1342",
+      "type": "Debit card payment",
+      "amount": -67.19,
+      "description": "Amsterdam Centrum",
+      "reference": "Pasvolgnr 004"
+    },
+    {
+      "date": "03-09",
+      "name": "Vattenfall Energie",
+      "type": "SEPA direct debit",
+      "amount": -142.3,
+      "description": "Termijnbedrag energie",
+      "reference": "Mandaat 884412-VF"
+    }
+  ],
+
+  "_notes": {
+    "derived": "Total in (Totaal bij) = sum of positive amounts; Total out (Totaal af) = sum of |negative amounts|; Closing balance (Eindsaldo) = opening + in - out; the per-row running balance (Saldo) is opening + the cumulative amounts. These are computed, not entered.",
+    "defaults": "The repository's source-statement.pdf was produced from the full 49-transaction default set (see the PDF). An empty or default input to your generator should reproduce that source PDF with fonts and structure unchanged.",
+    "amounts": "Keep two decimals. Right-align amounts to the column edge using the embedded font's glyph widths, the same way the source does."
+  }
+}
