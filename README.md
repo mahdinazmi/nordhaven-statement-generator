@@ -104,6 +104,7 @@ and by comparing rendered pages at 150 dpi (no differences for unchanged input).
 
 ## Time spent and use of AI
 
-- **Time spent:** TODO
-- **AI:** Claude Code was used for the design, the code, the tests and this documentation. TODO: your
-  own part and how you reviewed it
+- **Time spent:** about one hour, from project setup to the first complete version.
+- **AI:** Claude Code wrote the code, the tests and this documentation, and ran the checks above. I set
+  up the project, rejected the first folder structure, questioned the architecture (MVC or layers) and
+  decided to go with layers.
