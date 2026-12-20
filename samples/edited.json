@@ -1,0 +1,31 @@
+{
+  "holder": { "prefix": "Mevr", "firstName": "Zoë", "lastName": "Jansen (Smit)" },
+  "address": ["Kade 12", "3011 AB  Rotterdam"],
+  "period": { "from": "2026-07-01", "to": "2026-07-31" },
+  "iban": "NL91 ABNA 0417 1643 00",
+  "statementNo": "2026 / 07",
+  "openingBalance": 1234.56,
+  "transactions": [
+    {
+      "date": "01-07",
+      "name": "Werkgever B.V.",
+      "type": "SEPA credit transfer",
+      "amount": 12500,
+      "description": "Salaris juli 2026"
+    },
+    {
+      "date": "03-07",
+      "name": "Café ’t Hoekje",
+      "type": "Debit card payment",
+      "amount": -8.5,
+      "description": "Rotterdam"
+    },
+    {
+      "date": "15-07",
+      "name": "Verhuurder",
+      "type": "SEPA direct debit",
+      "amount": -1450,
+      "description": "Huur juli"
+    }
+  ]
+}
